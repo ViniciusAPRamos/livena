@@ -43,4 +43,9 @@ if(RM)gi.style.setProperty('--go',1);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// destaca o item do menu da seção visível
+const navL=[...document.querySelectorAll('nav a[href^="#"]:not(.btn)')];
+const sio=new IntersectionObserver(es=>es.forEach(e=>{const a=navL.find(l=>l.getAttribute('href')==='#'+e.target.id);if(a)a.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -50% 0px'});
+navL.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));if(t)sio.observe(t)});
 }
