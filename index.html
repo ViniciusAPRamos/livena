@@ -67,9 +67,10 @@ header.solid nav .btn{background:var(--or);color:#fff}
 }
 
 /* ticker */
-.ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:18px 0}
-.ticker div{display:inline-flex;gap:34px;animation:tk 28s linear infinite;font:600 clamp(22px,3.4vw,34px)/1 'Google Sans Flex';padding-right:34px}
-.ticker i{color:var(--or);font-style:normal}
+.ticker{background:#1a070b;color:#f4eaeb;overflow:hidden;white-space:nowrap;padding:clamp(18px,2.4vw,26px) 0;border-block:1px solid rgba(244,234,235,.08)}
+.ticker div{display:inline-flex;align-items:center;gap:clamp(22px,3vw,40px);animation:tk 40s linear infinite;font:300 clamp(24px,3.6vw,40px)/1.1 'Google Sans Flex',sans-serif;letter-spacing:-.025em;padding-right:clamp(22px,3vw,40px)}
+.ticker span:nth-child(4n+1){font-weight:700;color:#fff}
+.ticker svg{width:.42em;height:.8em;flex:none;color:var(--or);--ov:#1a070b}
 @keyframes tk{to{transform:translateX(-50%)}}
 
 /* manifesto */
@@ -148,8 +149,8 @@ header.solid nav .btn{background:var(--or);color:#fff}
 .final h2{font-size:clamp(46px,9vw,128px);font-weight:800;letter-spacing:-.045em;max-width:12ch}
 .final h2 span{font-weight:300}
 .final .btn{margin-top:36px}
-.giant{font:800 clamp(120px,31vw,440px)/.78 'Google Sans Flex';letter-spacing:-.06em;margin:60px 0 0;color:rgba(255,255,255,.95);white-space:nowrap;display:flex;align-items:flex-end;gap:2vw;transform:translateY(4%)}
-.giant{color:#fff;--ov:var(--or)}.giant .gs{width:.34em;height:.66em;flex:none}.giant .gw{width:2.6em;height:.545em;flex:none}
+.giant{font-size:min(27vw,390px);line-height:1;color:#fff;--ov:var(--or);display:flex;align-items:center;gap:.07em;margin:clamp(56px,8vw,110px) 0 0;padding-bottom:clamp(40px,6vw,90px)}
+.giant .gs{width:.36em;height:.69em;flex:none}.giant .gw{width:2.6em;height:.545em;flex:none}
 footer{background:var(--ink);color:var(--bg);padding:28px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none;font-weight:600}
@@ -304,7 +305,7 @@ document.querySelectorAll('a.wa').forEach(a=>{a.href=wa(base);a.target='_blank';
 document.getElementById('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Livena Pilates e Fisioterapia, Av. Carlos Chagas, 1144, Loja 5, Cidade Nobre, Ipatinga - MG');
 
 const words=['pilates','fisioterapia ortopédica','tratamento de artrite','movimento é liberdade','você na sua versão mais livre','movimento gera vida'];
-const t=words.map(w=>'<span>'+w+'</span><i>●</i>').join('');
+const t=words.map(w=>'<span>'+w+'</span><svg><use href="#pt"/></svg>').join('');
 document.getElementById('tk').innerHTML=t+t;
 
 const sv=[
