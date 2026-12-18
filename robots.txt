@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viniciusapramos.github.io/livena/sitemap.xml
