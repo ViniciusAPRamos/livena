@@ -54,7 +54,7 @@ if(!RM){
  const par=[...document.querySelectorAll('[data-px],[data-py],[data-rot]')],vis=new Set();
  const pio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{rootMargin:'20% 0px'});
  par.forEach(el=>pio.observe(el.parentElement.closest('section')||el.parentElement));
- const tw=document.getElementById('tw'),tk=document.getElementById('tk'),sp=document.querySelector('.space'),rows=[...document.querySelectorAll('.row:not(.more)')];
+ const tw=document.getElementById('tw'),tk=document.getElementById('tk'),sp=document.querySelector('.space'),rows=[...document.querySelectorAll('.row')];
  let py=scrollY,sk=0,run=false;
  const live=()=>{const y=scrollY,vh=innerHeight,v=y-py;py=y;sk+=(Math.max(-12,Math.min(12,v*.25))-sk)*.18;
   par.forEach(el=>{const sec=el.parentElement.closest('section')||el.parentElement;if(!vis.has(sec))return;
