@@ -48,4 +48,26 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const navL=[...document.querySelectorAll('nav a[href^="#"]:not(.btn)')];
 const sio=new IntersectionObserver(es=>es.forEach(e=>{const a=navL.find(l=>l.getAttribute('href')==='#'+e.target.id);if(a)a.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -50% 0px'});
 navL.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));if(t)sio.observe(t)});
+
+// rolagem viva: parallax, faixas que deslizam e destaque de serviços
+if(!RM){
+ const par=[...document.querySelectorAll('[data-px],[data-py],[data-rot]')],vis=new Set();
+ const pio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{rootMargin:'20% 0px'});
+ par.forEach(el=>pio.observe(el.parentElement.closest('section')||el.parentElement));
+ const tw=document.getElementById('tw'),tk=document.getElementById('tk'),sp=document.querySelector('.space'),rows=[...document.querySelectorAll('.row:not(.more)')];
+ let py=scrollY,sk=0,run=false;
+ const live=()=>{const y=scrollY,vh=innerHeight,v=y-py;py=y;sk+=(Math.max(-12,Math.min(12,v*.25))-sk)*.18;
+  par.forEach(el=>{const sec=el.parentElement.closest('section')||el.parentElement;if(!vis.has(sec))return;
+   const r=el.parentElement.getBoundingClientRect(),d=r.top+r.height/2-vh/2;
+   let x=d*(+el.dataset.px||0);if(el.dataset.max){const m=+el.dataset.max;x=Math.max(-m,Math.min(m,x))}const yy=d*(+el.dataset.py||0),ro=d*(+el.dataset.rot||0);
+   el.style.transform='translate3d('+x+'px,'+yy+'px,0) rotate('+ro+'deg)'+(el.dataset.skew?' skewX('+(-sk)+'deg)':'')});
+  const h=tk.scrollWidth/3;if(h)tw.style.transform='translate3d('+(-(y*.35%h))+'px,0,0) skewX('+(-sk*.6)+'deg)';
+  const sr=sp.getBoundingClientRect();if(sr.bottom>0&&sr.top<vh)sp.style.setProperty('--wx',(sr.top*.25)+'px');
+  let best=null,bd=1e9;rows.forEach(rw=>{const r=rw.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.5);if(d<bd&&d<r.height){bd=d;best=rw}});
+  rows.forEach(rw=>rw.classList.toggle('act',rw===best&&matchMedia('(hover:none)').matches));
+  if(Math.abs(sk)>.05){requestAnimationFrame(live)}else{sk=0;run=false}
+ };
+ const kick=()=>{if(!run){run=true;requestAnimationFrame(live)}};
+ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);run=true;requestAnimationFrame(live);
+}
 }
